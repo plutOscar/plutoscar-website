@@ -251,3 +251,339 @@ html.has-js .reveal.is-visible { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Mobile layout repair: prevent cramped content and create consistent breathing room */
+@media (max-width: 920px) {
+  html { scroll-padding-top: 84px; }
+  body { overflow-x: hidden; }
+  .container {
+    width: min(calc(100% - 40px), var(--content-width));
+  }
+  .page-main,
+  main,
+  section,
+  article,
+  .card,
+  .project-info,
+  .certificate-body,
+  .contact-card {
+    min-width: 0;
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .hero-copy,
+  .hero-copy h1,
+  .hero-copy .lead {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .portrait-wrap {
+    width: min(100%, 350px);
+    justify-self: center;
+  }
+  .portrait {
+    height: 480px;
+  }
+  .section-heading {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .footer-main {
+    gap: 28px;
+  }
+  .footer-links a,
+  .contact-method strong,
+  .project-info h3,
+  .certificate-body h3 {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+}
+@media (max-width: 680px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+  .section {
+    padding: 54px 0;
+  }
+  .section-sm {
+    padding: 38px 0;
+  }
+  .home-hero {
+    padding: 42px 0 40px;
+  }
+  .page-hero {
+    padding: 39px 0 31px;
+  }
+  .breadcrumb {
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 17px;
+  }
+  .eyebrow {
+    margin-bottom: 13px;
+    font-size: .68rem;
+    letter-spacing: .13em;
+    line-height: 1.5;
+  }
+  h1,
+  .page-hero h1 {
+    max-width: 100%;
+    margin-bottom: 17px;
+    font-size: clamp(2rem, 8.2vw, 2.8rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    margin-bottom: 13px;
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
+    line-height: 1.16;
+  }
+  h3 {
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+  p {
+    line-height: 1.72;
+  }
+  .lead {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+  .hero-grid {
+    gap: 27px;
+  }
+  .hero-copy .lead {
+    margin-bottom: 21px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  .hero-meta {
+    gap: 9px 13px;
+    margin-top: 21px;
+    line-height: 1.5;
+  }
+  .portrait-wrap {
+    width: min(100%, 340px);
+    padding: 9px;
+    border-radius: 20px;
+  }
+  .portrait-wrap::before {
+    right: -7px;
+    top: 15px;
+    border-radius: 20px;
+  }
+  .portrait {
+    height: min(118vw, 500px);
+    min-height: 330px;
+    border-radius: 13px;
+  }
+  .portrait-caption {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px 12px;
+    padding: 12px 5px 3px;
+  }
+  .identity-strip {
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 17px 18px;
+  }
+  .identity-strip span {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .section-heading {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 23px;
+  }
+  .section-heading > * + * {
+    margin-top: 0;
+  }
+  .grid-3,
+  .grid-2,
+  .feature-work,
+  .portfolio-grid,
+  .certificate-grid,
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .service-detail,
+  .card-pad,
+  .contact-card {
+    padding: 21px;
+  }
+  .service-preview-card {
+    min-height: 0;
+  }
+  .feature-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px;
+  }
+  .feature-card img {
+    width: 100%;
+    height: auto;
+    max-height: 230px;
+    object-fit: contain;
+  }
+  .home-about-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+    padding: 20px;
+  }
+  .home-about-photo {
+    height: 190px;
+  }
+  .portfolio-tools {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 21px;
+  }
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-button {
+    min-height: 38px;
+    padding: 8px 11px;
+  }
+  .portfolio-search {
+    width: 100%;
+    min-height: 46px;
+  }
+  .project-media {
+    min-height: 190px;
+    padding: 13px;
+  }
+  .project-media img {
+    max-height: 300px;
+  }
+  .project-info {
+    padding: 18px;
+  }
+  .project-meta {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 7px 12px;
+  }
+  .about-layout {
+    gap: 25px;
+  }
+  .about-photo {
+    width: min(100%, 360px);
+    padding: 8px;
+  }
+  .about-copy p {
+    max-width: 100%;
+  }
+  .certificate-card {
+    padding: 13px;
+  }
+  .certificate-preview {
+    min-height: 175px;
+    padding: 9px;
+  }
+  .certificate-preview img {
+    height: auto;
+    max-height: 230px;
+  }
+  .certificate-body {
+    padding: 16px 4px 4px;
+  }
+  .certificate-details {
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .contact-layout {
+    gap: 17px;
+  }
+  .contact-card {
+    padding: 19px;
+  }
+  .contact-method {
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 0;
+  }
+  .contact-method > div:last-child {
+    min-width: 0;
+  }
+  .contact-method strong,
+  .contact-method a {
+    overflow-wrap: anywhere;
+  }
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .form-field.full {
+    grid-column: auto;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0 24px;
+  }
+  .footer-about {
+    grid-column: auto;
+  }
+  .footer-about p {
+    max-width: 100%;
+  }
+  .footer-column {
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-bottom {
+    display: grid;
+    gap: 7px;
+    padding: 15px 0;
+    line-height: 1.5;
+  }
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+  .section {
+    padding: 47px 0;
+  }
+  .page-hero {
+    padding: 34px 0 27px;
+  }
+  .service-detail,
+  .card-pad,
+  .contact-card {
+    padding: 17px;
+  }
+  .project-info {
+    padding: 16px;
+  }
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
